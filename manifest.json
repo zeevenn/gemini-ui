@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini UI — Clean Docs",
+  "version": "0.1.0",
+  "description": "ChatGPT-inspired typography, refined spacing and border radii for Gemini Web, with instant toggle to restore native UI.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Gemini UI",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["src/toggle.js"],
+      "css": [
+        "styles/tokens.css",
+        "styles/typography.css",
+        "styles/layout.css",
+        "styles/components.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+/* ==========================================================================
+ * Gemini UI — ChatGPT Web Typography & Markdown Rhythm
+ * Active only when html[data-gemini-ui="on"] is set.
+ * ========================================================================== */
+
+html[data-gemini-ui="on"],
+html[data-gemini-ui="on"] body {
+  font-family: var(--gui-font-sans) !important;
+  color: var(--gui-text);
+  background-color: var(--gui-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apply ChatGPT system font stack safely (excluding icons, KaTeX, and code) */
+html[data-gemini-ui="on"]
+  chat-app
+  :not(mat-icon):not(.mat-icon):not(.mat-ligature-font):not(.lumi-symbols):not(.google-symbols):not([class*="material-symbols"]):not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(samp):not(code *):not(pre *) {
+  font-family: var(--gui-font-sans);
+  font-variation-settings: normal;
+}
+
+/* --------------------------------------------------------------------------
+ * Markdown Body & Paragraphs (ChatGPT exact: 16px / 26px, normal tracking)
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown,
+html[data-gemini-ui="on"] .markdown-main-panel,
+html[data-gemini-ui="on"] message-content .markdown {
+  font-size: var(--gui-text-base) !important;
+  line-height: var(--gui-line-height) !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] .markdown p,
+html[data-gemini-ui="on"] .markdown-main-panel p {
+  font-size: var(--gui-text-base) !important;
+  line-height: var(--gui-line-height) !important;
+  letter-spacing: normal !important;
+  margin-block-start: 0 !important;
+  margin-block-end: var(--gui-paragraph-gap) !important;
+}
+
+html[data-gemini-ui="on"] .markdown p:last-child {
+  margin-block-end: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Headings — ChatGPT's restrained hierarchy (h2 = 18px, h3 = 16px)
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown h1,
+html[data-gemini-ui="on"] .markdown h2,
+html[data-gemini-ui="on"] .markdown h3,
+html[data-gemini-ui="on"] .markdown h4,
+html[data-gemini-ui="on"] .markdown h5,
+html[data-gemini-ui="on"] .markdown h6 {
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] .markdown h1 {
+  font-size: var(--gui-text-h1) !important;
+  line-height: var(--gui-lh-h1) !important;
+  margin-block-start: 24px !important;
+  margin-block-end: 8px !important;
+}
+
+html[data-gemini-ui="on"] .markdown h2 {
+  font-size: var(--gui-text-h2) !important;
+  line-height: var(--gui-lh-h2) !important;
+  margin-block-start: 24px !important;
+  margin-block-end: 6px !important;
+}
+
+html[data-gemini-ui="on"] .markdown h3 {
+  font-size: var(--gui-text-h3) !important;
+  line-height: var(--gui-lh-h3) !important;
+  margin-block-start: 18px !important;
+  margin-block-end: 4px !important;
+}
+
+html[data-gemini-ui="on"] .markdown h4,
+html[data-gemini-ui="on"] .markdown h5,
+html[data-gemini-ui="on"] .markdown h6 {
+  font-size: var(--gui-text-h4) !important;
+  line-height: var(--gui-lh-h4) !important;
+  margin-block-start: 14px !important;
+  margin-block-end: 4px !important;
+}
+
+html[data-gemini-ui="on"] .markdown > h1:first-child,
+html[data-gemini-ui="on"] .markdown > h2:first-child,
+html[data-gemini-ui="on"] .markdown > h3:first-child {
+  margin-block-start: 0 !important;
+}
+
+html[data-gemini-ui="on"] .markdown strong,
+html[data-gemini-ui="on"] .markdown b {
+  font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Lists — Unified ChatGPT bullet & indent rhythm across ALL nesting depths
+ * (Replaces Gemini's mixed list-style:disc / 9px hollow SVG ::before rules)
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown ul,
+html[data-gemini-ui="on"] .markdown ol {
+  margin-block-start: 6px !important;
+  margin-block-end: var(--gui-paragraph-gap) !important;
+}
+
+html[data-gemini-ui="on"] .markdown ul {
+  list-style: none !important;
+  padding-inline-start: 0 !important;
+}
+
+html[data-gemini-ui="on"] .markdown > ol,
+html[data-gemini-ui="on"] .markdown blockquote > ol {
+  padding-inline-start: 0 !important;
+}
+
+html[data-gemini-ui="on"] .markdown li {
+  font-size: var(--gui-text-base) !important;
+  line-height: var(--gui-line-height) !important;
+  margin-block-start: var(--gui-list-item-gap) !important;
+  margin-block-end: var(--gui-list-item-gap) !important;
+}
+
+/* Uniform crisp bullet indent for every ul > li (including inside blockquotes) */
+html[data-gemini-ui="on"] .markdown ul > li {
+  position: relative !important;
+  list-style: none !important;
+  padding-inline-start: 20px !important;
+}
+
+html[data-gemini-ui="on"] .markdown ol > li {
+  padding-inline-start: 24px !important;
+}
+
+/* Crisp ChatGPT 5px solid dot for all unordered list items */
+html[data-gemini-ui="on"] .markdown ul > li::before {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  width: 5px !important;
+  height: 5px !important;
+  top: 10.5px !important;
+  inset-inline-start: 5px !important;
+  border-radius: 50% !important;
+  background-color: var(--gui-text) !important;
+  border: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Subtle dot color inside blockquotes & crisp hollow circle for 2nd-level nested lists */
+html[data-gemini-ui="on"] .markdown blockquote ul > li::before {
+  background-color: var(--gui-text-secondary) !important;
+}
+
+html[data-gemini-ui="on"] .markdown li > ul > li::before {
+  background-color: transparent !important;
+  border: 1.25px solid var(--gui-text-secondary) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-gemini-ui="on"] .markdown li > p {
+  padding-inline-start: 0 !important;
+  margin-block-end: 4px !important;
+}
+
+html[data-gemini-ui="on"] .markdown li > p:last-child {
+  margin-block-end: 0 !important;
+}
+
+html[data-gemini-ui="on"] .markdown li > ul,
+html[data-gemini-ui="on"] .markdown li > ol {
+  padding-inline-start: 18px !important;
+  margin-block-start: 4px !important;
+  margin-block-end: 4px !important;
+}
+
+html[data-gemini-ui="on"] .markdown blockquote > ul,
+html[data-gemini-ui="on"] .markdown blockquote > ol {
+  margin-block-start: 4px !important;
+  margin-block-end: 4px !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Blockquote — Single crisp ChatGPT left bar, hide Gemini's dotted ::before
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown blockquote {
+  position: relative;
+  font-size: var(--gui-text-base) !important;
+  font-style: normal !important;
+  line-height: var(--gui-line-height) !important;
+  color: var(--gui-text-secondary) !important;
+  border-inline-start: 2.5px solid var(--gui-blockquote-border) !important;
+  padding-block: 2px !important;
+  padding-inline-start: 16px !important;
+  margin-block-start: 10px !important;
+  margin-block-end: 14px !important;
+  background: transparent !important;
+}
+
+html[data-gemini-ui="on"] .markdown blockquote::before,
+html[data-gemini-ui="on"] .markdown blockquote::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-gemini-ui="on"] .markdown blockquote * {
+  font-style: normal !important;
+}
+
+html[data-gemini-ui="on"] .markdown blockquote p:last-child,
+html[data-gemini-ui="on"] .markdown blockquote ul:last-child,
+html[data-gemini-ui="on"] .markdown blockquote ol:last-child {
+  margin-block-end: 0 !important;
+}
+
+/* Horizontal rule */
+html[data-gemini-ui="on"] .markdown hr {
+  border: none !important;
+  border-top: 1px solid var(--gui-border) !important;
+  margin-block: 20px !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Inline Code & Code Blocks Typography
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown :not(pre) > code,
+html[data-gemini-ui="on"] .query-text :not(pre) > code {
+  font-family: var(--gui-font-mono) !important;
+  font-size: 0.875em !important;
+  line-height: 1.4 !important;
+  padding: 0.14em 0.4em !important;
+  border-radius: var(--gui-radius-xs) !important;
+  background-color: var(--gui-inline-code-bg) !important;
+  color: var(--gui-text) !important;
+  border: none !important;
+  font-weight: 450 !important;
+}
+
+html[data-gemini-ui="on"] code-block pre,
+html[data-gemini-ui="on"] code-block code,
+html[data-gemini-ui="on"] pre code.code-container {
+  font-family: var(--gui-font-mono) !important;
+  font-size: var(--gui-text-code) !important;
+  line-height: var(--gui-code-line-height) !important;
+  tab-size: 2;
+}
+
+/* --------------------------------------------------------------------------
+ * Tables — ChatGPT minimalist borderless-column table (14px / 20px)
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .markdown table,
+html[data-gemini-ui="on"] table-block table {
+  border-collapse: collapse !important;
+  font-size: var(--gui-text-sm) !important;
+  line-height: 20px !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] .markdown th,
+html[data-gemini-ui="on"] table-block th {
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 8px 12px 8px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--gui-table-head-border) !important;
+  background: transparent !important;
+}
+
+html[data-gemini-ui="on"] .markdown td,
+html[data-gemini-ui="on"] table-block td {
+  font-weight: 400 !important;
+  padding: 8px 12px 8px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--gui-table-border) !important;
+  vertical-align: top;
+}
+
+/* Zero-state homepage greeting — calm ChatGPT 28px proportion instead of thin 36px */
+html[data-gemini-ui="on"] modular-zero-state .message-text,
+html[data-gemini-ui="on"] .zero-state-container .message-text {
+  font-size: 28px !important;
+  line-height: 36px !important;
+  font-weight: 450 !important;
+  color: var(--gui-text) !important;
+}
+
+/* Tame Gemini Luminous oversized 20px follow-up question */
+html[data-gemini-ui="on"] .markdown .follow-up-text,
+html[data-gemini-ui="on"] .follow-up-text.gds-headline-s {
+  font-size: var(--gui-text-base) !important;
+  line-height: var(--gui-line-height) !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+/* User query & composer editor text */
+html[data-gemini-ui="on"] user-query .query-text,
+html[data-gemini-ui="on"] .query-text-line {
+  font-size: var(--gui-text-base) !important;
+  line-height: 24px !important;
+  letter-spacing: normal !important;
+}
+
+html[data-gemini-ui="on"] input-area-v2 .ql-editor,
+html[data-gemini-ui="on"] input-area-v2 .ql-editor p,
+html[data-gemini-ui="on"] input-area-v2 .ql-editor::before,
+html[data-gemini-ui="on"] input-area-v2 [contenteditable="true"],
+html[data-gemini-ui="on"] rich-textarea .ql-editor,
+html[data-gemini-ui="on"] rich-textarea .ql-editor p,
+html[data-gemini-ui="on"] rich-textarea .ql-editor::before,
+html[data-gemini-ui="on"] rich-textarea [contenteditable="true"] {
+  font-size: var(--gui-text-base) !important;
+  line-height: 22px !important;
+}

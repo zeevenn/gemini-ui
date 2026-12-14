@@ -1,0 +1,231 @@
+/* ==========================================================================
+ * Gemini UI — ChatGPT Web Design System Tokens (for Gemini lr26 / Luminous)
+ * Active only when html[data-gemini-ui="on"] is set.
+ * ========================================================================== */
+
+html[data-gemini-ui="on"],
+html[data-gemini-ui="on"] body,
+html[data-gemini-ui="on"] body.theme-host,
+html[data-gemini-ui="on"] chat-app,
+html[data-gemini-ui="on"] .light-theme,
+html[data-gemini-ui="on"] .dark-theme {
+  /* Exact ChatGPT Web system font stack (macOS: SF Pro + PingFang SC; Windows: Segoe UI) */
+  --gui-font-sans: -apple-system-body, ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif,
+    "Segoe UI Emoji", "Segoe UI Symbol";
+  --gui-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Exact ChatGPT Web typography scale */
+  --gui-text-base: 16px;
+  --gui-line-height: 26px;
+  --gui-text-sm: 14px;
+  --gui-text-xs: 12px;
+  --gui-text-code: 13.5px;
+  --gui-code-line-height: 1.6;
+
+  --gui-text-h1: 22px;
+  --gui-lh-h1: 32px;
+  --gui-text-h2: 18px;
+  --gui-lh-h2: 28px;
+  --gui-text-h3: 16px;
+  --gui-lh-h3: 24px;
+  --gui-text-h4: 15px;
+  --gui-lh-h4: 22px;
+
+  /* Exact ChatGPT Web 768px reading & composer width (vs Gemini's narrow 708px) */
+  --gui-content-width: 768px;
+
+  /* Spacing & radii (taming Gemini's 28px-56px giant pills) */
+  --gui-paragraph-gap: 12px;
+  --gui-list-item-gap: 4px;
+  --gui-radius-xs: 4px;
+  --gui-radius-sm: 8px;
+  --gui-radius-md: 10px;
+  --gui-radius-lg: 14px;
+  --gui-radius-bubble: 22px;
+  --gui-radius-composer: 26px;
+  --gui-nav-item-height: 36px;
+
+  /* Override Gemini native shape tokens (leave corner-full untouched for round icon buttons) */
+  --gem-sys-shape--corner-extra-small: 4px !important;
+  --gem-sys-shape--corner-extra-small-top: 4px 4px 0px 0px !important;
+  --gem-sys-shape--corner-small: 8px !important;
+  --gem-sys-shape--corner-medium: 10px !important;
+  --gem-sys-shape--corner-large: 10px !important;
+  --gem-sys-shape--corner-large-top: 10px 10px 0px 0px !important;
+  --gem-sys-shape--corner-large-start: 10px 0px 0px 10px !important;
+  --gem-sys-shape--corner-large-end: 0px 10px 10px 0px !important;
+  --gem-sys-shape--corner-large-increased: 12px !important;
+  --gem-sys-shape--corner-large-max: 12px !important;
+  --gem-sys-shape--corner-extra-large: 12px !important;
+  --gem-sys-shape--corner-extra-large-top: 12px 12px 0px 0px !important;
+  --gem-sys-shape--corner-extra-large-increased: 14px !important;
+  --gem-sys-shape--corner-extra-large-max: 14px !important;
+  --gem-sys-shape--corner-extra-extra-large: 14px !important;
+  --gem-sys-shape--corner-extra-extra-large-increased: 14px !important;
+  --mat-dialog-container-shape: 14px !important;
+
+  /* Override Gemini native typography tokens (icon-scale tokens intentionally untouched!) */
+  --gem-sys-typography-markdown-type-scale--p-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-markdown-type-scale--p-strong-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-markdown-type-scale--h-1-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-markdown-type-scale--h-2-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-markdown-type-scale--h-3-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-markdown-type-scale--h-4-font-name: var(--gui-font-sans) !important;
+
+  --gem-sys-typography-markdown-type-scale--p-font-size: var(--gui-text-base) !important;
+  --gem-sys-typography-markdown-type-scale--p-line-height: var(--gui-line-height) !important;
+  --gem-sys-typography-markdown-type-scale--p-strong-font-size: var(--gui-text-base) !important;
+  --gem-sys-typography-markdown-type-scale--p-strong-line-height: var(--gui-line-height) !important;
+  --gem-sys-typography-markdown-type-scale--p-strong-font-weight: 600 !important;
+
+  --gem-sys-typography-markdown-type-scale--h-1-font-size: var(--gui-text-h1) !important;
+  --gem-sys-typography-markdown-type-scale--h-1-line-height: var(--gui-lh-h1) !important;
+  --gem-sys-typography-markdown-type-scale--h-1-font-weight: 600 !important;
+  --gem-sys-typography-markdown-type-scale--h-2-font-size: var(--gui-text-h2) !important;
+  --gem-sys-typography-markdown-type-scale--h-2-line-height: var(--gui-lh-h2) !important;
+  --gem-sys-typography-markdown-type-scale--h-2-font-weight: 600 !important;
+  --gem-sys-typography-markdown-type-scale--h-3-font-size: var(--gui-text-h3) !important;
+  --gem-sys-typography-markdown-type-scale--h-3-line-height: var(--gui-lh-h3) !important;
+  --gem-sys-typography-markdown-type-scale--h-3-font-weight: 600 !important;
+  --gem-sys-typography-markdown-type-scale--h-4-font-size: var(--gui-text-h4) !important;
+  --gem-sys-typography-markdown-type-scale--h-4-line-height: var(--gui-lh-h4) !important;
+  --gem-sys-typography-markdown-type-scale--h-4-font-weight: 600 !important;
+
+  --gem-sys-typography-type-scale--body-l-font-size: var(--gui-text-base) !important;
+  --gem-sys-typography-type-scale--body-l-line-height: var(--gui-line-height) !important;
+  --gem-sys-typography-type-scale--body-s-font-size: var(--gui-text-sm) !important;
+
+  --gem-sys-typography-type-scale--body-xl-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--body-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--body-l-dense-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--body-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--body-m-alt-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--body-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--label-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--label-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--label-m-alt-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--label-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--title-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--title-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--title-m-alt-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--title-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--headline-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--headline-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--headline-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--display-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--display-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale--display-s-font-name: var(--gui-font-sans) !important;
+
+  --mat-app-font-family: var(--gui-font-sans);
+  --mdc-typography-font-family: var(--gui-font-sans);
+}
+
+/* ==========================================================================
+ * Light Theme — Exact ChatGPT Web Palette
+ * ========================================================================== */
+html[data-gemini-ui="on"],
+html[data-gemini-ui="on"] body.light-theme,
+html[data-gemini-ui="on"] .light-theme {
+  --gui-bg: #fcfcfc;
+  --gui-sidebar-bg: #f9f9f9;
+  --gui-divider: rgba(13, 13, 13, 0.08);
+  --gui-surface-hover: #efefef;
+  --gui-surface-active: #ececec;
+  --gui-text: #0d0d0d;
+  --gui-text-secondary: #5d5d5d;
+  --gui-text-muted: #8f8f8f;
+
+  --gui-border: rgba(13, 13, 13, 0.08);
+  --gui-border-strong: rgba(13, 13, 13, 0.14);
+  --gui-table-border: rgba(13, 13, 13, 0.06);
+  --gui-table-head-border: rgba(13, 13, 13, 0.14);
+  --gui-blockquote-border: rgba(13, 13, 13, 0.18);
+
+  --gui-bubble-bg: #f3f3f3;
+  --gui-bubble-fg: #0d0d0d;
+  --gui-inline-code-bg: rgba(13, 13, 13, 0.055);
+  --gui-composer-bg: #ffffff;
+  --gui-composer-shadow: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.04) 0px 2px 8px 0px,
+    rgba(0, 0, 0, 0.025) 0px 4px 36px 4px;
+  --gui-composer-shadow-focus: rgba(0, 0, 0, 0.12) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.05) 0px 2px 10px 0px,
+    rgba(0, 0, 0, 0.03) 0px 4px 36px 4px;
+
+  /* Bridge Gemini shell & surface tokens to ChatGPT Light */
+  --lumi-sys-color--surface: var(--gui-bg) !important;
+  --lumi-sys-color--surface-background: var(--gui-bg) !important;
+  --gem-sys-color--surface: var(--gui-bg) !important;
+  --bard-color-synthetic--chat-window-surface: var(--gui-bg) !important;
+  --lumi-sys-color--on-surface: var(--gui-text) !important;
+  --gem-sys-color--on-surface: var(--gui-text) !important;
+  --lumi-sys-color--on-surface-variant: var(--gui-text-secondary) !important;
+  --gem-sys-color--on-surface-variant: var(--gui-text-secondary) !important;
+
+  /* ChatGPT Light code block palette via Gemini's native code variables */
+  --lumi-sys-color--code-background: #f9f9f9 !important;
+  --lumi-sys-color--code-primary-text: #0d0d0d !important;
+  --lumi-sys-color--code-grey-text: #6e7781 !important;
+  --lumi-sys-color--code-blue-text: #0550ae !important;
+  --lumi-sys-color--code-green-text: #116329 !important;
+  --lumi-sys-color--code-red-text: #cf222e !important;
+  --lumi-sys-color--code-purple-text: #8250df !important;
+  --lumi-sys-color--code-pink-text: #bf3989 !important;
+  --lumi-sys-color--code-yellow-text: #9a6700 !important;
+  --lumi-sys-color--code-turquoise-text: #0a7b70 !important;
+  --lumi-sys-color--code-citron-text: #7d6608 !important;
+}
+
+/* ==========================================================================
+ * Dark Theme — Exact ChatGPT Web Dark Palette
+ * ========================================================================== */
+html[data-gemini-ui="on"] body.dark-theme,
+html[data-gemini-ui="on"] .dark-theme {
+  --gui-bg: #212121;
+  --gui-sidebar-bg: #171717;
+  --gui-divider: rgba(255, 255, 255, 0.08);
+  --gui-surface-hover: #212121;
+  --gui-surface-active: #2f2f2f;
+  --gui-text: #ececec;
+  --gui-text-secondary: #b4b4b4;
+  --gui-text-muted: #8e8e8e;
+
+  --gui-border: rgba(255, 255, 255, 0.09);
+  --gui-border-strong: rgba(255, 255, 255, 0.14);
+  --gui-table-border: rgba(255, 255, 255, 0.07);
+  --gui-table-head-border: rgba(255, 255, 255, 0.16);
+  --gui-blockquote-border: rgba(255, 255, 255, 0.22);
+
+  --gui-bubble-bg: #2f2f2f;
+  --gui-bubble-fg: #ececec;
+  --gui-inline-code-bg: rgba(255, 255, 255, 0.1);
+  --gui-composer-bg: #303030;
+  --gui-composer-shadow: rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.25) 0px 4px 20px 0px;
+  --gui-composer-shadow-focus: rgba(255, 255, 255, 0.16) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.32) 0px 4px 24px 0px;
+
+  /* Bridge Gemini shell & surface tokens to ChatGPT Dark */
+  --lumi-sys-color--surface: var(--gui-bg) !important;
+  --lumi-sys-color--surface-background: var(--gui-bg) !important;
+  --gem-sys-color--surface: var(--gui-bg) !important;
+  --bard-color-synthetic--chat-window-surface: var(--gui-bg) !important;
+  --lumi-sys-color--on-surface: var(--gui-text) !important;
+  --gem-sys-color--on-surface: var(--gui-text) !important;
+  --lumi-sys-color--on-surface-variant: var(--gui-text-secondary) !important;
+  --gem-sys-color--on-surface-variant: var(--gui-text-secondary) !important;
+
+  /* ChatGPT Dark code block palette */
+  --lumi-sys-color--code-background: #171717 !important;
+  --lumi-sys-color--code-primary-text: #ececec !important;
+  --lumi-sys-color--code-grey-text: #8b949e !important;
+  --lumi-sys-color--code-blue-text: #79c0ff !important;
+  --lumi-sys-color--code-green-text: #7ee787 !important;
+  --lumi-sys-color--code-red-text: #ff7b72 !important;
+  --lumi-sys-color--code-purple-text: #d2a8ff !important;
+  --lumi-sys-color--code-pink-text: #f778ba !important;
+  --lumi-sys-color--code-yellow-text: #e3b341 !important;
+  --lumi-sys-color--code-turquoise-text: #56d4dd !important;
+}

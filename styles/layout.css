@@ -1,0 +1,90 @@
+/* ==========================================================================
+ * Gemini UI — ChatGPT Web Layout & Unified Reading Column Width
+ * Active only when html[data-gemini-ui="on"] is set.
+ * ========================================================================== */
+
+/* Expand outer container and override Gemini Luminous's hardcoded 708px inner clamp */
+html[data-gemini-ui="on"] {
+  --bard-chat-window-content-width-default: var(--gui-content-width) !important;
+  /* Match 56px single-line composer half-height (28px) from Frame 0 instead of Gemini's 32px fallback (eliminates 4px vertical flash) */
+  --initial-input-half-height: 28px;
+}
+
+html[data-gemini-ui="on"] .conversation-container {
+  max-width: calc(var(--gui-content-width) + 48px) !important;
+  padding-inline: 24px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-gemini-ui="on"] .md-content > *,
+html[data-gemini-ui="on"] .markdown > *,
+html[data-gemini-ui="on"] .response-content > *,
+html[data-gemini-ui="on"] thinking-overlay,
+html[data-gemini-ui="on"] model-thoughts,
+html[data-gemini-ui="on"] .conversation-container user-query,
+html[data-gemini-ui="on"] .response-footer,
+html[data-gemini-ui="on"] .response-container-header,
+html[data-gemini-ui="on"] .response-container-footer,
+html[data-gemini-ui="on"] .response-container-content > user-notice,
+html[data-gemini-ui="on"] .response-container-content .bot-name,
+html[data-gemini-ui="on"] .response-container-content .imported-chat-label,
+html[data-gemini-ui="on"] model-response-disclaimers {
+  max-width: var(--gui-content-width) !important;
+  margin-inline: auto !important;
+}
+
+html[data-gemini-ui="on"] .initial-input-area:not(.is-embedded) {
+  /* Fix Gemini's own 10px horizontal jump during SSR -> Angular handoff (308px vs real 288px sidenav) */
+  --ssr-sidenav-open-width: 288px !important;
+  --input-area-outer-height: 56px !important;
+  --input-area-height: 56px !important;
+}
+
+html[data-gemini-ui="on"] .input-area-container,
+html[data-gemini-ui="on"] .initial-input-area:not(.is-embedded) .initial-input-area-container {
+  max-width: var(--gui-content-width) !important;
+}
+
+/* Compact ChatGPT-like cadence between user bubble, action row, and assistant reply */
+html[data-gemini-ui="on"] user-query {
+  margin-block-end: 0 !important;
+}
+
+html[data-gemini-ui="on"] user-query-content > .user-query-container {
+  padding-bottom: 4px !important;
+}
+
+html[data-gemini-ui="on"] user-query .luminous-actions-container {
+  margin-top: 2px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  align-items: center !important;
+}
+
+html[data-gemini-ui="on"] user-query .luminous-actions-container .luminous-action-button {
+  height: 28px !important;
+  width: 28px !important;
+}
+
+html[data-gemini-ui="on"] model-response {
+  margin-block-end: 20px !important;
+}
+
+/* Unobtrusive scrollbars */
+html[data-gemini-ui="on"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html[data-gemini-ui="on"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-gemini-ui="on"] ::-webkit-scrollbar-thumb {
+  background: var(--gui-border-strong);
+  border-radius: 999px;
+}
+
+html[data-gemini-ui="on"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--gui-text-muted);
+}

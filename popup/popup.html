@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini UI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <div class="title-row">
+        <span class="title">Gemini UI</span>
+        <span id="status-badge" class="badge is-on">已开启</span>
+      </div>
+      <p class="subtitle">ChatGPT 风格排版与圆角优化</p>
+    </header>
+
+    <label class="switch-row" for="toggle-enabled">
+      <div class="switch-text">
+        <span class="switch-label">启用自定义样式</span>
+        <span id="switch-hint" class="switch-hint">关闭后即时恢复 Gemini 原版样式</span>
+      </div>
+      <span class="switch">
+        <input id="toggle-enabled" type="checkbox" checked />
+        <span class="slider"></span>
+      </span>
+    </label>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

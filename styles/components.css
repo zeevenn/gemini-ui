@@ -1,0 +1,166 @@
+/* ==========================================================================
+ * Gemini UI — ChatGPT Web Chrome & Component Polish
+ * Active only when html[data-gemini-ui="on"] is set.
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * 1. Sidebar — ChatGPT clean surface + 1px hairline divider + 36px rows
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] bard-sidenav {
+  --lumi-sys-color--surface-bright: var(--gui-sidebar-bg) !important;
+  --bard-color-sidenav-background-desktop: var(--gui-sidebar-bg) !important;
+  --bard-color-sidenav-background-mobile: var(--gui-sidebar-bg) !important;
+  background-color: var(--gui-sidebar-bg) !important;
+  box-shadow: inset -1px 0 0 var(--gui-divider) !important;
+}
+
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item,
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item::before,
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item::after,
+html[data-gemini-ui="on"] bard-sidenav a.mat-mdc-list-item,
+html[data-gemini-ui="on"] bard-sidenav a.mat-mdc-list-item::before,
+html[data-gemini-ui="on"] bard-sidenav .conversation,
+html[data-gemini-ui="on"] .side-nav-action-button {
+  border-radius: var(--gui-radius-sm) !important;
+  --mat-focus-indicator-border-radius: var(--gui-radius-sm);
+}
+
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item {
+  min-height: var(--gui-nav-item-height) !important;
+  height: var(--gui-nav-item-height) !important;
+  font-size: var(--gui-text-sm) !important;
+}
+
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item:hover {
+  background-color: var(--gui-surface-hover) !important;
+}
+
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item.is-active,
+html[data-gemini-ui="on"] bard-sidenav .gem-nav-list-item.mdc-list-item--activated {
+  background-color: var(--gui-surface-active) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Composer (input-area-v2) — ChatGPT whisper-soft floating card
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] input-area-v2,
+html[data-gemini-ui="on"] .initial-input-area:not(.is-embedded) .initial-input-area-container {
+  --gem-sys-color--surface-bright: var(--gui-composer-bg);
+  --gem-sys-typography-type-scale--body-l-line-height: 22px !important;
+  background-color: var(--gui-composer-bg) !important;
+  border: none !important;
+  border-radius: var(--gui-radius-composer) !important;
+  box-shadow: var(--gui-composer-shadow) !important;
+  transition: box-shadow 0.15s ease;
+}
+
+html[data-gemini-ui="on"] input-area-v2:focus-within {
+  box-shadow: var(--gui-composer-shadow-focus) !important;
+}
+
+/* Keep inner input wrapper borderless and match 56px SSR height (zero vertical jump) */
+html[data-gemini-ui="on"] input-area-v2 .text-input-field {
+  border: none !important;
+  box-shadow: none !important;
+  padding-block: 9px !important;
+  border-radius: var(--gui-radius-composer) !important;
+}
+
+html[data-gemini-ui="on"] input-area-v2 {
+  min-height: 56px !important;
+}
+
+html[data-gemini-ui="on"] .initial-input-area:not(.is-embedded) .initial-input-area-container,
+html[data-gemini-ui="on"] .initial-input-area.lm-input-redesign-ssr:not(.is-embedded) .initial-input-area-container {
+  min-height: 56px !important;
+  height: 56px !important;
+  max-height: 56px !important;
+  padding: 9px 12px !important;
+}
+
+/* Keep empty unhydrated input-area-v2 invisible until .children-ready is mounted,
+   and swap out the SSR skeleton on that exact same paint frame (zero blank pill / zero height jump) */
+html[data-gemini-ui="on"] input-area-v2:not(:has(.children-ready)) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-gemini-ui="on"] body:has(input-area-v2 .children-ready) .initial-input-area {
+  display: none !important;
+}
+
+/* Remove Gemini's sluggish 0.5s opacity/translate hydration fade on zero-state composer */
+html[data-gemini-ui="on"] .input-area-container.is-zero-state {
+  transition: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. User Message Bubble — Soft borderless ChatGPT bubble + seamless expand fade
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] .user-query-bubble-with-background {
+  --gem-sys-color--on-surface: var(--gui-bubble-fg);
+  --lumi-sys-color--on-surface: var(--gui-bubble-fg);
+  /* Prevent dark fade strip on long collapsible prompts */
+  --lumi-sys-color--surface-dim: var(--gui-bubble-bg);
+  --lumi-sys-color-acc-color--accent-container: var(--gui-bubble-bg);
+  background-color: var(--gui-bubble-bg) !important;
+  color: var(--gui-bubble-fg) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: var(--gui-radius-bubble) !important;
+  padding: 10px 16px !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Code Blocks — Single crisp border, ChatGPT subtle header
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] code-block .code-block {
+  border-radius: var(--gui-radius-md) !important;
+  border: 1px solid var(--gui-border) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html[data-gemini-ui="on"] .code-block-internal-container,
+html[data-gemini-ui="on"] .formatted-code-block-internal-container {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-gemini-ui="on"] .code-block-decoration {
+  border-bottom: 1px solid var(--gui-border) !important;
+  padding: 6px 14px !important;
+  min-height: 36px !important;
+  font-size: var(--gui-text-xs) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Thoughts Disclosure, Menus, Dialogs & Chips
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] model-thoughts .thoughts-container,
+html[data-gemini-ui="on"] .thoughts-container,
+html[data-gemini-ui="on"] .thought-container {
+  border-radius: var(--gui-radius-md) !important;
+  border: 1px solid var(--gui-border) !important;
+}
+
+html[data-gemini-ui="on"] .mat-mdc-menu-panel,
+html[data-gemini-ui="on"] .menu-inner-container,
+html[data-gemini-ui="on"] .mdc-menu-surface {
+  border-radius: var(--gui-radius-md) !important;
+  border: 1px solid var(--gui-border) !important;
+}
+
+html[data-gemini-ui="on"] .mdc-dialog__surface,
+html[data-gemini-ui="on"] .mat-mdc-dialog-surface {
+  border-radius: var(--gui-radius-lg) !important;
+  border: 1px solid var(--gui-border) !important;
+}
+
+html[data-gemini-ui="on"] .mat-mdc-standard-chip,
+html[data-gemini-ui="on"] .gmat-mdc-chip,
+html[data-gemini-ui="on"] .suggestion-chip,
+html[data-gemini-ui="on"] .prompt-chip {
+  border-radius: var(--gui-radius-sm) !important;
+}
