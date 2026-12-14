@@ -112,6 +112,92 @@ html[data-gemini-ui="on"] .user-query-bubble-with-background {
 }
 
 /* --------------------------------------------------------------------------
+ * 3b. User Message Inline Edit Mode — Unified ChatGPT grey rounded edit card
+ * (Wraps both editor and bottom-right 取消/更新 pills in one cohesive surface)
+ * -------------------------------------------------------------------------- */
+html[data-gemini-ui="on"] user-query-content > .user-query-container.edit-mode {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: var(--gui-bubble-bg) !important;
+  border-radius: 22px !important;
+  padding: 16px 16px 12px 18px !important;
+  margin-bottom: 16px !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .file-preview-container {
+  margin-inline: 0 !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .query-content.edit-mode {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 0 !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-form.rich-edit-form,
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-form.rich-edit-form:focus-within {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-shadow: none !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-form .ql-editor,
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-form textarea {
+  font-size: var(--gui-text-base) !important;
+  line-height: 24px !important;
+  color: var(--gui-text) !important;
+  padding: 0 !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area {
+  margin-top: 20px !important;
+  margin-inline-start: auto !important;
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area gem-button {
+  height: 34px !important;
+  margin: 0 !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area button.mdc-button {
+  height: 34px !important;
+  min-height: 34px !important;
+  min-width: 60px !important;
+  padding: 0 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  border-radius: 9999px !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area .cancel-button button.mdc-button {
+  background-color: var(--gui-composer-bg) !important;
+  color: var(--gui-text) !important;
+  border: 1px solid var(--gui-border-strong) !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area .update-button button.mdc-button:not(:disabled) {
+  background-color: var(--gui-text) !important;
+  color: var(--gui-bg) !important;
+}
+
+html[data-gemini-ui="on"] .user-query-container.edit-mode .edit-button-area .update-button button.mdc-button:disabled {
+  background-color: var(--gui-surface-active) !important;
+  color: var(--gui-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
  * 4. Code Blocks — Single crisp border, ChatGPT subtle header
  * -------------------------------------------------------------------------- */
 html[data-gemini-ui="on"] code-block .code-block {
