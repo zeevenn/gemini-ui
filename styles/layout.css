@@ -16,7 +16,7 @@ html[data-gemini-ui="on"] .conversation-container {
   box-sizing: border-box !important;
 }
 
-html[data-gemini-ui="on"] .md-content > *,
+html[data-gemini-ui="on"] .markdown.md-content > *,
 html[data-gemini-ui="on"] .markdown > *,
 html[data-gemini-ui="on"] .response-content > *,
 html[data-gemini-ui="on"] thinking-overlay,
