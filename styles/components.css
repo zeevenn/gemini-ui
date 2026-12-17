@@ -108,7 +108,7 @@ html[data-gemini-ui="on"] .user-query-bubble-with-background {
   border: none !important;
   box-shadow: none !important;
   border-radius: var(--gui-radius-bubble) !important;
-  padding: 10px 16px !important;
+  padding: 12px 16px;
 }
 
 /* --------------------------------------------------------------------------

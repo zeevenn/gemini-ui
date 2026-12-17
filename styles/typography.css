@@ -13,13 +13,9 @@ html[data-gemini-ui="on"] body {
   text-rendering: optimizeLegibility;
 }
 
-/* Apply ChatGPT system font stack safely (excluding icons, KaTeX, and code) */
-html[data-gemini-ui="on"]
-  chat-app
-  :not(mat-icon):not(.mat-icon):not(.mat-ligature-font):not(.lumi-symbols):not(.google-symbols):not([class*="material-symbols"]):not(.katex):not(.katex *):not(code):not(pre):not(kbd):not(samp):not(code *):not(pre *) {
-  font-family: var(--gui-font-sans);
-  font-variation-settings: normal;
-}
+/* Never use a wildcard :not(...) font override — Gemini updates icon tags/classes
+ * frequently (e.g. Luminous Symbols / gem-icon) and wildcards break ligature icons.
+ * Fonts are applied via Gemini's --gem-sys-typography-*-font-name tokens + explicit text selectors below. */
 
 /* --------------------------------------------------------------------------
  * Markdown Body & Paragraphs (ChatGPT exact: 16px / 26px, normal tracking)
@@ -27,6 +23,8 @@ html[data-gemini-ui="on"]
 html[data-gemini-ui="on"] .markdown,
 html[data-gemini-ui="on"] .markdown-main-panel,
 html[data-gemini-ui="on"] message-content .markdown {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
   font-size: var(--gui-text-base) !important;
   line-height: var(--gui-line-height) !important;
   letter-spacing: normal !important;
@@ -358,6 +356,8 @@ html[data-gemini-ui="on"] table-block tbody tr:last-child td {
 /* Zero-state homepage greeting — calm ChatGPT 28px proportion instead of thin 36px */
 html[data-gemini-ui="on"] modular-zero-state .message-text,
 html[data-gemini-ui="on"] .zero-state-container .message-text {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
   font-size: 28px !important;
   line-height: 36px !important;
   font-weight: 450 !important;
@@ -367,6 +367,8 @@ html[data-gemini-ui="on"] .zero-state-container .message-text {
 /* Tame Gemini Luminous oversized 20px follow-up question */
 html[data-gemini-ui="on"] .markdown .follow-up-text,
 html[data-gemini-ui="on"] .follow-up-text.gds-headline-s {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
   font-size: var(--gui-text-base) !important;
   line-height: var(--gui-line-height) !important;
   font-weight: 400 !important;
@@ -377,6 +379,8 @@ html[data-gemini-ui="on"] .follow-up-text.gds-headline-s {
 /* User query & composer editor text */
 html[data-gemini-ui="on"] user-query .query-text,
 html[data-gemini-ui="on"] .query-text-line {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
   font-size: var(--gui-text-base) !important;
   line-height: 24px !important;
   letter-spacing: normal !important;
@@ -389,7 +393,20 @@ html[data-gemini-ui="on"] input-area-v2 [contenteditable="true"],
 html[data-gemini-ui="on"] rich-textarea .ql-editor,
 html[data-gemini-ui="on"] rich-textarea .ql-editor p,
 html[data-gemini-ui="on"] rich-textarea .ql-editor::before,
-html[data-gemini-ui="on"] rich-textarea [contenteditable="true"] {
+html[data-gemini-ui="on"] rich-textarea [contenteditable="true"],
+html[data-gemini-ui="on"] .initial-input-area textarea {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
   font-size: var(--gui-text-base) !important;
   line-height: 22px !important;
+}
+
+/* Sidebar text labels only (never icons) */
+html[data-gemini-ui="on"] bard-sidenav .mdc-list-item__primary-text,
+html[data-gemini-ui="on"] bard-sidenav .conversation-title,
+html[data-gemini-ui="on"] bard-sidenav .gds-label-l,
+html[data-gemini-ui="on"] bard-sidenav .gds-label-m,
+html[data-gemini-ui="on"] bard-sidenav .gds-body-m {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
 }

@@ -94,7 +94,6 @@ html[data-gemini-ui="on"] .dark-theme {
   --gem-sys-typography-markdown-type-scale--h-4-font-weight: 600 !important;
 
   --gem-sys-typography-type-scale--body-l-font-size: var(--gui-text-base) !important;
-  --gem-sys-typography-type-scale--body-l-line-height: var(--gui-line-height) !important;
   --gem-sys-typography-type-scale--body-s-font-size: var(--gui-text-sm) !important;
 
   --gem-sys-typography-type-scale--body-xl-font-name: var(--gui-font-sans) !important;
@@ -118,8 +117,44 @@ html[data-gemini-ui="on"] .dark-theme {
   --gem-sys-typography-type-scale--display-m-font-name: var(--gui-font-sans) !important;
   --gem-sys-typography-type-scale--display-s-font-name: var(--gui-font-sans) !important;
 
+  --gem-sys-typography-type-scale-emphasized--emphasized-body-xl-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-body-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-body-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-body-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-label-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-label-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-label-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-title-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-title-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-title-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-headline-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-headline-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-headline-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-display-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-display-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized--emphasized-display-s-font-name: var(--gui-font-sans) !important;
+
+  --gem-sys-typography-type-scale-rounded--body-xl-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-rounded--title-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-rounded--headline-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-rounded--headline-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-rounded--display-m-font-name: var(--gui-font-sans) !important;
+
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-body-xl-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-title-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-headline-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-headline-s-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-display-l-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-display-m-font-name: var(--gui-font-sans) !important;
+  --gem-sys-typography-type-scale-emphasized-rounded--emphasized-display-s-font-name: var(--gui-font-sans) !important;
+
   --mat-app-font-family: var(--gui-font-sans);
   --mdc-typography-font-family: var(--gui-font-sans);
+}
+
+/* Scope 26px body-l line-height ONLY to assistant replies so user-query keeps Gemini's 24px collapse math */
+html[data-gemini-ui="on"] model-response {
+  --gem-sys-typography-type-scale--body-l-line-height: var(--gui-line-height) !important;
 }
 
 /* ==========================================================================
