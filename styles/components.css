@@ -250,3 +250,110 @@ html[data-gemini-ui="on"] .suggestion-chip,
 html[data-gemini-ui="on"] .prompt-chip {
   border-radius: var(--gui-radius-sm) !important;
 }
+
+/* ==========================================================================
+ * Gemini Chat Island & Sidenav Island (React / StyleX) — Component Polish
+ * ========================================================================== */
+
+/* 1. Sidenav Island — ChatGPT surface, hairline divider & 8px nav rows (preserve circular icon buttons) */
+html[data-gemini-ui="on"] [data-test-id="side-nav"] {
+  background-color: var(--gui-sidebar-bg) !important;
+  box-shadow: inset -1px 0 0 var(--gui-divider) !important;
+}
+
+html[data-gemini-ui="on"] [data-test-id="side-nav"] a:has(> span:not([aria-hidden="true"])),
+html[data-gemini-ui="on"] [data-test-id="side-nav"] button:has(> span:not([aria-hidden="true"])):not([aria-controls]) {
+  border-radius: var(--gui-radius-sm) !important;
+  min-height: 34px !important;
+}
+
+html[data-gemini-ui="on"] [data-test-id="side-nav"] a[aria-current="page"] {
+  background-color: var(--gui-surface-active) !important;
+}
+
+html[data-gemini-ui="on"] [data-test-id="side-nav"] a:has(> span:not([aria-hidden="true"])):hover,
+html[data-gemini-ui="on"] [data-test-id="side-nav"] button:has(> span:not([aria-hidden="true"])):not([aria-controls]):hover {
+  background-color: var(--gui-surface-hover) !important;
+}
+
+/* 2. Composer Island — ChatGPT whisper-soft 26px floating card (instead of 9999px pill) */
+html[data-gemini-ui="on"] [data-chat-island-root] form > div:has([data-test-id="prompt-input"]) {
+  background-color: var(--gui-composer-bg) !important;
+  border: none !important;
+  border-radius: var(--gui-radius-composer) !important;
+  box-shadow: var(--gui-composer-shadow) !important;
+  min-height: 56px !important;
+  padding: 8px 12px !important;
+  transition: box-shadow 0.15s ease;
+}
+
+html[data-gemini-ui="on"] [data-chat-island-root] form > div:has([data-test-id="prompt-input"]):focus-within {
+  box-shadow: var(--gui-composer-shadow-focus) !important;
+}
+
+/* 3. User Message Bubble — Soft 22px bubble (instead of 40px oversized pill) */
+html[data-gemini-ui="on"] [data-testid="user-prompt-bubble"] {
+  background-color: var(--gui-bubble-bg) !important;
+  color: var(--gui-bubble-fg) !important;
+  border-radius: var(--gui-radius-bubble) !important;
+  padding: 12px 18px !important;
+  box-shadow: none !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="user-prompt-bubble"] > div:has(> [data-testid="user-prompt-collapse-toggle"]) {
+  bottom: 10px !important;
+  right: 14px !important;
+}
+
+/* 4. Code Blocks — ChatGPT crisp 10px rounded light/dark card (replaces 40px black pill) */
+html[data-gemini-ui="on"] [data-testid="code-block"] {
+  background-color: var(--gui-code-bg) !important;
+  color: var(--gui-code-fg) !important;
+  border: 1px solid var(--gui-border) !important;
+  border-radius: var(--gui-radius-md) !important;
+  margin-inline: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] > [data-suppress-highlight-to-ask] {
+  background-color: transparent !important;
+  color: var(--gui-text-secondary) !important;
+  border-bottom: 1px solid var(--gui-border) !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 0 12px 0 14px !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] > [data-suppress-highlight-to-ask] span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-size: var(--gui-text-xs) !important;
+  color: var(--gui-text-secondary) !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] > [data-suppress-highlight-to-ask] button,
+html[data-gemini-ui="on"] [data-testid="code-block"] > [data-suppress-highlight-to-ask] button span {
+  color: var(--gui-text-secondary) !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] [role="presentation"] {
+  border-radius: 0 !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] [role="region"] > [role="presentation"] {
+  padding: 12px 16px !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] pre {
+  margin: 0 !important;
+  color: var(--gui-code-fg) !important;
+}
+
+html[data-gemini-ui="on"] [data-testid="code-block"] code[data-testid="code-content"] {
+  font-family: var(--gui-font-mono) !important;
+  font-size: var(--gui-text-code) !important;
+  line-height: var(--gui-code-line-height) !important;
+  color: var(--gui-code-fg) !important;
+  tab-size: 2;
+}

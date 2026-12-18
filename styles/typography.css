@@ -410,3 +410,318 @@ html[data-gemini-ui="on"] bard-sidenav .gds-body-m {
   font-family: var(--gui-font-sans) !important;
   font-variation-settings: normal;
 }
+
+/* ==========================================================================
+ * Gemini Chat Island (React / StyleX) — ChatGPT Typography & Markdown Rhythm
+ * Uses semantic tags + data-test-id anchors only (zero obfuscated x* classes,
+ * zero icon breakage: all [aria-hidden="true"] & font-variation-settings spans excluded).
+ * ========================================================================== */
+
+/* Assistant reply paragraphs & inline text spans (:where keeps specificity clean so table/blockquote/code win) */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] p,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] p span:where(:not([aria-hidden="true"]):not([style*="font-variation-settings"]):not(.katex):not(.katex *):not(code):not(code *)),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] li span:where(:not([aria-hidden="true"]):not([style*="font-variation-settings"]):not(.katex):not(.katex *):not(code):not(code *)),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] a[data-test-id="inline-prose-link"] {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-base) !important;
+  line-height: var(--gui-line-height) !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] strong,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] strong span:not([aria-hidden="true"]):not([style*="font-variation-settings"]),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] b {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-weight: 600 !important;
+}
+
+/* Headings — ChatGPT restrained hierarchy (h2 = 18px/600, h3 = 16px/600) */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h1,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h1 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-h1) !important;
+  line-height: var(--gui-lh-h1) !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h2,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h2 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-h2) !important;
+  line-height: var(--gui-lh-h2) !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h3,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h3 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-h3) !important;
+  line-height: var(--gui-lh-h3) !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h4,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h4 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h5,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h5 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h6,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] h6 span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-h4) !important;
+  line-height: var(--gui-lh-h4) !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  color: var(--gui-text) !important;
+}
+
+/* Block rhythm inside Chat Island model-response (tame Gemini's 40px top margins) */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h1) {
+  margin-top: 24px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h2) {
+  margin-top: 24px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h3) {
+  margin-top: 18px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h4),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h5),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h6) {
+  margin-top: 14px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h1) + div:has(> h2),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h2) + div:has(> h3),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h3) + div:has(> h4) {
+  margin-top: 10px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> p) {
+  margin-top: var(--gui-paragraph-gap) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> h1, > h2, > h3, > h4) + div:has(> p) {
+  margin-top: 6px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> div > ul),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> div > ol),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> ul),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> ol) {
+  margin-top: 8px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> [data-testid="code-block"]),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(table),
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:has(> blockquote) {
+  margin-top: 14px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] [data-inline-copy-host] > div:first-child {
+  margin-top: 0 !important;
+}
+
+/* Lists — Compact ChatGPT 5px solid dot & tight grid gutter (replaces 32px wide hollow circle) */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ul,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ol {
+  row-gap: 6px !important;
+  column-gap: 2px !important;
+  padding-inline-start: 2px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ul > li > div[aria-hidden="true"][data-hide-from-message-actions] {
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 5px !important;
+  top: 10.5px !important;
+  padding-inline-start: 4px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ul > li > div[aria-hidden="true"][data-hide-from-message-actions] svg {
+  width: 5px !important;
+  height: 5px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ul > li > div[aria-hidden="true"][data-hide-from-message-actions] svg circle {
+  fill: var(--gui-text) !important;
+  stroke: none !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] li ul > li > div[aria-hidden="true"][data-hide-from-message-actions] svg {
+  width: 5.5px !important;
+  height: 5.5px !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] li ul > li > div[aria-hidden="true"][data-hide-from-message-actions] svg circle {
+  fill: none !important;
+  stroke: var(--gui-text-secondary) !important;
+  stroke-width: 1.6 !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] ol > li > div[data-hide-from-message-actions] {
+  min-width: 22px !important;
+  padding-inline-end: 4px !important;
+}
+
+/* Blockquote — Replace Gemini's monospace font + thin inner bar with crisp ChatGPT quote */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] blockquote {
+  font-family: var(--gui-font-sans) !important;
+  font-size: var(--gui-text-base) !important;
+  font-style: normal !important;
+  line-height: var(--gui-line-height) !important;
+  color: var(--gui-text-secondary) !important;
+  border-inline-start: 2.5px solid var(--gui-blockquote-border) !important;
+  padding: 2px 0 2px 16px !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] blockquote > div[aria-hidden="true"] {
+  display: none !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] blockquote p,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] blockquote p span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-style: normal !important;
+  color: var(--gui-text-secondary) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] hr {
+  border: none !important;
+  border-top: 1px solid var(--gui-border) !important;
+  margin-block: 20px !important;
+}
+
+/* Inline Code inside Chat Island (overrides p span rule via higher specificity) */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] :not(pre) > code,
+html[data-gemini-ui="on"] section[data-test-id="user-query"] :not(pre) > code {
+  font-family: var(--gui-font-mono) !important;
+  font-size: 0.875em !important;
+  line-height: 1.4 !important;
+  color: var(--gui-text) !important;
+  padding: 0.14em 0.4em !important;
+  border-radius: var(--gui-radius-xs) !important;
+  background-color: var(--gui-inline-code-bg) !important;
+  border: none !important;
+  font-weight: 450 !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] :not(pre) > code span,
+html[data-gemini-ui="on"] section[data-test-id="user-query"] :not(pre) > code span {
+  font-family: var(--gui-font-mono) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  color: var(--gui-text) !important;
+}
+
+/* Tables inside Chat Island — 14px/20px, horizontal scroll, single crisp row borders */
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table {
+  border-collapse: collapse !important;
+  min-width: 100% !important;
+  width: max-content !important;
+  max-width: none !important;
+  margin: 0 !important;
+  font-family: var(--gui-font-sans) !important;
+  font-size: var(--gui-text-sm) !important;
+  line-height: 20px !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table [data-table-cell-divider="true"] {
+  display: none !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table th {
+  padding: 8px 18px 10px 0 !important;
+  white-space: nowrap !important;
+  border: none !important;
+  border-bottom: 1px solid var(--gui-table-head-border) !important;
+  background: transparent !important;
+  vertical-align: top !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td {
+  min-width: 110px !important;
+  max-width: 380px !important;
+  padding: 10px 18px 10px 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--gui-table-border) !important;
+  vertical-align: top !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table th:last-child,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td:last-child {
+  padding-inline-end: 0 !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table th p,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table th p span:where(:not([aria-hidden="true"]):not([style*="font-variation-settings"]):not(code):not(code *)) {
+  font-family: var(--gui-font-sans) !important;
+  font-size: var(--gui-text-sm) !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td p,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td p span:where(:not([aria-hidden="true"]):not([style*="font-variation-settings"]):not(code):not(code *)) {
+  font-family: var(--gui-font-sans) !important;
+  font-size: var(--gui-text-sm) !important;
+  line-height: 20px !important;
+  font-weight: 400 !important;
+  color: var(--gui-text) !important;
+}
+
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td strong,
+html[data-gemini-ui="on"] section[data-test-id="model-response"] table td strong span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-weight: 600 !important;
+}
+
+/* User prompt & Lexical composer text in Chat Island */
+html[data-gemini-ui="on"] [data-testid="user-prompt-content"] p,
+html[data-gemini-ui="on"] [data-testid="user-prompt-content"] span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-base) !important;
+  line-height: 24px !important;
+  letter-spacing: normal !important;
+  color: var(--gui-bubble-fg) !important;
+}
+
+html[data-gemini-ui="on"] [data-test-id="prompt-input"],
+html[data-gemini-ui="on"] [data-test-id="prompt-input"] p,
+html[data-gemini-ui="on"] [data-test-id="prompt-input"] span:not([aria-hidden="true"]):not([style*="font-variation-settings"]),
+html[data-gemini-ui="on"] span[aria-hidden="true"]:has(+ [data-test-id="prompt-input"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+  font-size: var(--gui-text-base) !important;
+  line-height: 24px !important;
+}
+
+/* Sidebar Island text labels only (icon spans have aria-hidden="true" and font-variation-settings) */
+html[data-gemini-ui="on"] [data-test-id="side-nav"] span:not([aria-hidden="true"]):not([style*="font-variation-settings"]) {
+  font-family: var(--gui-font-sans) !important;
+  font-variation-settings: normal;
+}

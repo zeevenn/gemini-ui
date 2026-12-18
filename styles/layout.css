@@ -70,6 +70,38 @@ html[data-gemini-ui="on"] model-response {
   margin-block-end: 20px !important;
 }
 
+/* ==========================================================================
+ * Gemini Chat Island (React / StyleX) — Unified 768px Column & Turn Rhythm
+ * ========================================================================== */
+
+/* Unlock 708px transcript column to ChatGPT's 768px */
+html[data-gemini-ui="on"] [data-chat-scrollport] article > div:has(section[data-test-id="model-response"]),
+html[data-gemini-ui="on"] [data-chat-scrollport] article > div:has(section[data-test-id="user-query"]) {
+  max-width: var(--gui-content-width) !important;
+  margin-inline: auto !important;
+}
+
+/* Unlock 660px composer column & scroll-to-bottom row to 768px */
+html[data-gemini-ui="on"] [data-chat-island-root] div:has(> div > div > div > form),
+html[data-gemini-ui="on"] [data-chat-island-root] div:has(+ div > div > div > div > form) {
+  max-width: var(--gui-content-width) !important;
+}
+
+/* Compact ChatGPT cadence between user bubble, actions row, and assistant reply */
+html[data-gemini-ui="on"] [data-chat-scrollport] div:has(> section[data-test-id="user-query"]) {
+  row-gap: 12px !important;
+}
+
+html[data-gemini-ui="on"] [data-chat-scrollport] [data-testid="user-turn-actions"] {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding-inline: 8px !important;
+}
+
+html[data-gemini-ui="on"] [data-chat-scrollport] section[data-test-id="model-response"] {
+  margin-block-end: 16px !important;
+}
+
 /* Unobtrusive scrollbars */
 html[data-gemini-ui="on"] ::-webkit-scrollbar {
   width: 6px;

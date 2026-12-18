@@ -7,6 +7,9 @@ html[data-gemini-ui="on"],
 html[data-gemini-ui="on"] body,
 html[data-gemini-ui="on"] body.theme-host,
 html[data-gemini-ui="on"] chat-app,
+html[data-gemini-ui="on"] [data-chat-island-root],
+html[data-gemini-ui="on"] [data-root-style],
+html[data-gemini-ui="on"] [data-test-id="side-nav"],
 html[data-gemini-ui="on"] .light-theme,
 html[data-gemini-ui="on"] .dark-theme {
   /* Exact ChatGPT Web system font stack (macOS: SF Pro + PingFang SC; Windows: Segoe UI) */
@@ -162,7 +165,8 @@ html[data-gemini-ui="on"] model-response {
  * ========================================================================== */
 html[data-gemini-ui="on"],
 html[data-gemini-ui="on"] body.light-theme,
-html[data-gemini-ui="on"] .light-theme {
+html[data-gemini-ui="on"] .light-theme,
+html[data-gemini-ui="on"] [data-root-style="light"] {
   --gui-bg: #fcfcfc;
   --gui-sidebar-bg: #f9f9f9;
   --gui-divider: rgba(13, 13, 13, 0.08);
@@ -181,6 +185,8 @@ html[data-gemini-ui="on"] .light-theme {
   --gui-bubble-bg: #f3f3f3;
   --gui-bubble-fg: #0d0d0d;
   --gui-inline-code-bg: rgba(13, 13, 13, 0.055);
+  --gui-code-bg: #f9f9f9;
+  --gui-code-fg: #0d0d0d;
   --gui-composer-bg: #ffffff;
   --gui-composer-shadow: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
     rgba(0, 0, 0, 0.04) 0px 2px 8px 0px,
@@ -217,7 +223,8 @@ html[data-gemini-ui="on"] .light-theme {
  * Dark Theme — Exact ChatGPT Web Dark Palette
  * ========================================================================== */
 html[data-gemini-ui="on"] body.dark-theme,
-html[data-gemini-ui="on"] .dark-theme {
+html[data-gemini-ui="on"] .dark-theme,
+html[data-gemini-ui="on"] [data-root-style="dark"] {
   --gui-bg: #212121;
   --gui-sidebar-bg: #171717;
   --gui-divider: rgba(255, 255, 255, 0.08);
@@ -236,6 +243,8 @@ html[data-gemini-ui="on"] .dark-theme {
   --gui-bubble-bg: #2f2f2f;
   --gui-bubble-fg: #ececec;
   --gui-inline-code-bg: rgba(255, 255, 255, 0.1);
+  --gui-code-bg: #171717;
+  --gui-code-fg: #ececec;
   --gui-composer-bg: #303030;
   --gui-composer-shadow: rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
     rgba(0, 0, 0, 0.25) 0px 4px 20px 0px;

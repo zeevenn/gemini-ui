@@ -93,6 +93,24 @@
 - `table-block .table-content` 清除 `padding-inline`，并把 `::-webkit-scrollbar-track` 的 `margin` 清零（抵消 Gemini 容器查询加的轨道内缩），不要使用 `scrollbar-gutter: stable`。
 - `table` 使用 `min-width: 100%; width: max-content; max-width: none;`，配合 `th { white-space: nowrap }` 和 `td { min-width: 110px; max-width: 380px }`：少列表格铺满 `768px` 无滚动条，多列宽表自然横向滚动不压折。
 
+### 3.9 新版 Chat Island / Sidenav Island（React + StyleX + Base UI + Lexical）
+Google 已将对话区、输入框和侧边栏迁移至 `islands` 架构（仍挂在 `chat-app` / `bard-sidenav` 壳内），旧 Angular 标签（`.markdown`、`user-query`、`input-area-v2`、`.conversation-container`）在新页面中不再出现，必须同时保留新旧两套规则：
+- **严禁绑定 StyleX 原子类（`.x1717udv` 等）和混淆 CSS 变量（`--x...`）**，仅使用语义标签与稳定属性锚点：
+  - 根与主题：`[data-chat-island-root]`、`[data-root-style="light"|"dark"]`、`[data-test-id="side-nav"]`；
+  - 对话区与轮次：`[data-chat-scrollport] article > div`（原 `708px`）、`section[data-test-id="user-query"]`、`section[data-test-id="model-response"]`、`[data-inline-copy-host]`；
+  - 用户气泡：`[data-testid="user-prompt-bubble"]`、`[data-testid="user-prompt-content"]`、`[data-testid="user-prompt-collapse-toggle"]`、`[data-testid="user-turn-actions"]`；
+  - 输入框：`[data-chat-island-root] form`、`[data-test-id="prompt-input"][data-lexical-editor="true"]`（外层宽原 `660px`）；
+  - 代码块：`[data-testid="code-block"]`、顶栏 `[data-suppress-highlight-to-ask]`、代码体 `code[data-testid="code-content"]`。
+- **图标防误伤与特异性隔离**：
+  - Chat Island 中的连字图标是 `<span aria-hidden="true" style="font-variation-settings: ...">`，而正文文字被包在普通 `<span>` 中；覆写正文 `p span` / `li span` 字体时，必须用 `:where(:not([aria-hidden="true"]):not([style*="font-variation-settings"]):not(.katex):not(.katex *):not(code):not(code *))`——既保证 0 图标乱码，又保持零额外特异性，防止压过表格单元格（`14px/20px`）、引用块与行内代码。
+  - 行内代码 `code` 设 `font-size: 0.875em`，其内部 `code span` 必须设为 `font-size: inherit`（避免 `0.875em` 二次叠乘缩成 `12.25px`）。
+- **伪元素/结构性装饰替代**：
+  - 列表圆点不再用 `::before`，而是 Grid 子节点 `li > div[aria-hidden="true"][data-hide-from-message-actions] > svg > circle`；
+  - 引用块竖线是 `blockquote > div[aria-hidden="true"]`；
+  - 表格底线是 `<span data-table-cell-divider="true">`，自定义边框时必须隐藏它防止双横线；
+  - 侧边栏行圆角只作用于包含文字 `span` 且非折叠头的项（`:has(> span:not([aria-hidden="true"])):not([aria-controls])`），避免把 `36px`/`24px` 圆形图标按钮变方。
+- **DevTools 验证注意**：`side-nav` 和导航项带有 `transition: background-color 0.15s~0.3s`，注入样式后同步立即读 `getComputedStyle` 会读到过渡第 0ms 的旧值，属正常现象。
+
 ---
 
 ## 4. 后续功能边界（SVG / Mermaid 自动渲染 Roadmap）
